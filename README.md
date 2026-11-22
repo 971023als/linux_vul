@@ -10,7 +10,6 @@
 linux_vul/
 ├── main.sh                 # 통합 실행 엔트리포인트 (audit, report, setup 등)
 ├── Dockerfile              # 보고서 생성 및 S3 전송 환경 컨테이너 설정
-├── SPEC.md                 # 상세 설계 및 기술 스펙 문서
 ├── README.md               # 사용자 가이드 및 프로젝트 개요
 │
 ├── shell_script/           # [Legacy] OS별 취약점 진단 쉘 스크립트 (U-01 ~ U-72)
@@ -32,6 +31,8 @@ linux_vul/
 └── templates/              # [New] 보고서 생성을 위한 HTML/CSS 템플릿
 ```
 
+> 상세 설계 문서와 테스트 코드는 [validation/linux_vul-tests 브랜치의 SPEC.md](https://github.com/971023als/linux_vul/blob/validation/linux_vul-tests/SPEC.md) 및 [tests/ 디렉터리](https://github.com/971023als/linux_vul/tree/validation/linux_vul-tests/tests)에 보존되어 있습니다.
+
 ---
 
 ## 🛡️ 하네스 엔지니어링 강제 규정 (Enforcement Rules)
@@ -40,7 +41,7 @@ linux_vul/
 
 1. **Profile Safeguard (환경 보호):** 진단 실행 전 실제 OS와 프로필이 일치하지 않을 경우 실행을 자동 차단합니다.
 2. **Integrity Check (증적 무결성):** 증적 파일이 누락되거나 0 byte인 경우 해당 항목을 즉시 `EVIDENCE_MISSING`으로 분류합니다.
-3. **Tests Isolation (테스트 격리):** 모든 테스트 코드는 `tests/` 디렉터리에 위치하며 운영 로직과 물리적으로 격리됩니다.
+3. **Tests Isolation (테스트 격리):** 테스트 코드는 [validation/linux_vul-tests 브랜치의 `tests/` 디렉터리](https://github.com/971023als/linux_vul/tree/validation/linux_vul-tests/tests)에 보존되어 운영 로직과 물리적으로 격리됩니다.
 4. **Audit-Only (불가침성):** 진단 모드에서는 시스템 설정 변경(Write) 행위가 기술적으로 원천 차단됩니다.
 5. **Data Anonymization (비식별화):** 모든 증적 수집 시 IP, 계정, 패스워드 등 민감 정보는 마스킹 처리됩니다.
 
